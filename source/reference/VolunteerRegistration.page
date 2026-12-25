@@ -1,0 +1,14 @@
+<!-- New authenticated internal-user reference page; do not grant guest access. -->
+<apex:page controller="VolunteerRegistrationController">
+    <apex:form>
+        <apex:pageMessages/>
+        <apex:pageBlock title="Register a volunteer">
+            <apex:pageBlockSection columns="1">
+                <apex:inputText label="First name" value="{!firstName}"/>
+                <apex:inputText label="Last name" value="{!lastName}" required="true"/>
+                <apex:inputText label="Email" value="{!email}"/>
+            </apex:pageBlockSection>
+            <apex:commandButton value="Register" action="{!registerVolunteer}"/>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

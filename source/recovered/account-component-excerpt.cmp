@@ -1,0 +1,14 @@
+<!-- Generic Aura example in the original report appendix A.1.
+     The AccEvent definition and JS controller were not included.
+     Evidence of framework usage, not volunteer event-management source. -->
+<aura:component>
+  <aura:attribute name="newAccount" type="Account"
+      default="{ 'sobjectType': 'Account', 'Name': 'Test Name' }"/>
+  <aura:registerEvent name="cmpAccEvent" type="c:AccEvent"/>
+  <form class="slds-form--stacked">
+    <lightning:input aura:id="newAccountform" label="Account Name"
+        name="AccAction" value="{!v.newAccount.Name}"/>
+    <lightning:button label="Add Acc" class="slds-m-top--medium"
+        variant="brand" onclick="{!c.fireComponentEvent}"/>
+  </form>
+</aura:component>

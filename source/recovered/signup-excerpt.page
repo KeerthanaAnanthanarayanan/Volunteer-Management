@@ -1,0 +1,20 @@
+<!-- Sanitized structural excerpt, from the 2020 project report, appendix A.1.
+     Original controller and custom object metadata are unavailable.
+     Password, roll number, contact number and other personal fields omitted.
+     Not deployable on its own. -->
+<apex:page controller="LoginSignUpController">
+  <apex:form>
+    <apex:pageBlock>
+      <apex:pageBlockSection>
+        <apex:inputField id="name" value="{!volunteer.User_Name__c}" required="true"/>
+      </apex:pageBlockSection>
+      <apex:pageBlockSection>
+        <apex:inputField id="email" value="{!volunteer.EmailId__c}"/>
+      </apex:pageBlockSection>
+      <apex:pageBlockSection>
+        <apex:inputField id="department" value="{!volunteer.Department__c}"/>
+      </apex:pageBlockSection>
+      <apex:commandButton value="signup" action="{!signUp}"/>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>

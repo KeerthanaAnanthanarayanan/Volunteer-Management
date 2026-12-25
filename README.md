@@ -1,64 +1,56 @@
 # Volunteer Management | Salesforce
 
-A Salesforce-based volunteer coordination project by **Keerthana Ananthanarayanan**, completed as part of an MCA project at Sona College of Technology in 2020.
+A Salesforce-based volunteer coordination project by **Keerthana Ananthanarayanan**, completed during the MCA program at Sona College of Technology (2020).
 
-## Overview
+[Interactive demo](https://keerthanaananthanarayanan.github.io/Volunteer-Management/) · [Architecture](docs/architecture.md) · [Original screenshots](docs/screenshots/README.md) · [V4S workflow mapping](docs/v4s-workflow.md) · [Code provenance](source/README.md)
 
-An end-to-end solution for nonprofit volunteer management, designed to centralize volunteer registration, event participation, job assignments and administrative tracking.
+## Business problem and solution
 
-## Project highlights
+The project centralizes volunteer onboarding, activity registrations, event assignments, notifications, certificate tracking and administrative reporting for nonprofit volunteer coordination.
 
-| Module | Purpose |
+| Module | Documented solution |
 |---|---|
-| Volunteer onboarding | Website signup using Visualforce and Apex; volunteer details stored in Contact records |
-| Event registration | Registered volunteers can sign in and apply for volunteer activities |
-| Volunteer activities | Custom object stores participation and registration details |
-| Event administration | Lightning Components support event creation and calendar tracking |
-| Assignment and notifications | Admins assign work based on volunteer status and send event and venue information by email |
-| Certificate tracking | Track certificates issued to volunteers and interns |
-| Reporting | Salesforce reports and dashboards support administrative oversight |
+| Onboarding | Visualforce signup with Apex; volunteer details stored in Contact records |
+| Event registration | Registered volunteers apply for activities |
+| Activity tracking | Custom Volunteer Activities object |
+| Administration | Lightning Components for event creation and calendar tracking |
+| Assignment | Admin assigns work and sends event and venue information by email |
+| Certificates | Track certificates issued to volunteers and interns |
+| Reports | Salesforce reports and dashboards |
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    V[Volunteer] --> S[Website signup]
-    S --> VF[Visualforce and Apex]
-    VF --> C[Salesforce Contact]
-    C --> R[Event registration]
-    R --> VA[Volunteer Activities]
-    A[Administrator] --> L[Lightning event management]
-    VA --> L
-    L --> E[Assignment and event calendar]
-    E --> N[Email notification]
-    VA --> T[Certificate tracking]
-    C --> D[Reports and dashboards]
-    VA --> D
+flowchart LR
+    V[Volunteer] --> S[Visualforce signup and Apex]
+    S --> C[Contact]
+    C --> R[Volunteer activity registration]
+    R --> A[Admin event and assignment]
+    A --> N[Email notification]
+    A --> T[Certificate tracking]
+    R --> D[Reports and dashboards]
 ```
 
-## Salesforce technologies
+## My contributions and technology
 
-- Salesforce Platform / Force.com
-- Volunteer management (Volunteers for Salesforce / V4S domain)
-- Visualforce Pages and Apex classes
-- Apex triggers
-- Lightning Components
-- Standard Contact and custom Volunteer Activities objects
-- Salesforce email notifications, calendar, reports and dashboards
+- Volunteer signup and registration experience with Visualforce and Apex.
+- Volunteer records, activity tracking and administrative event management.
+- Salesforce Lightning Components, Apex triggers and classes, Contact and custom objects, notifications, calendar, reports and dashboards.
+- Implementation and testing documentation in the original MCA report.
 
-## My contributions
+The project aligns with the Volunteers for Salesforce (V4S) domain; the installed managed-package configuration has not been verified.
 
-- Developed the volunteer signup and registration experience using Salesforce technologies.
-- Implemented and documented volunteer records, activity tracking and administrative event management.
-- Worked with Apex, Visualforce, and Lightning Components to support the volunteer management process.
-- Documented the system design, testing approach and project modules in the original MCA report.
+## Evidence and interactive demonstration
 
-## Repository status
+| Asset | Description |
+|---|---|
+| [Historical screenshots](docs/screenshots/README.md) | Selected original blank-form images, sanitized |
+| [Recovered Visualforce and Aura excerpts](source/recovered/) | From the report appendix; controller dependencies not recovered |
+| [New reference Apex and Visualforce](source/reference/) | Illustrative internal-user Contact registration and Apex test class, not original code |
+| [Interactive demo](https://keerthanaananthanarayanan.github.io/Volunteer-Management/) | Fictional onboarding, event capacity, registration, assignment, completion, certificate issuance and simulated notifications |
 
-This repository is a **documentation-first portfolio case study** based on the original project report. The original deployable metadata and complete source code have not yet been recovered or validated for this repository. The architecture depicts the documented solution, rather than a newly deployed system.
+Run locally by opening `index.html` in a browser. Run the workflow unit tests with `node tests/model.test.js`.
 
-See [Architecture](docs/architecture.md) for additional details.
+## Scope and privacy
 
-## Privacy
-
-No volunteer contact details, authentication data, client records or confidential documents are included. A future demo should use synthetic volunteer records and secure authentication and access controls.
+The original full Salesforce metadata, Apex controllers and triggers are not available. The new reference Apex has not been compiled or deployed in Salesforce. The demo is a separate browser-only recreation with fictional records, no live data, no login, no Salesforce connection, and no email transmission. No original report, real volunteer records, confidential documents or credentials are included.

@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),m=require('../model.js');
+const s=m.initial();
+assert.equal(m.metrics(s).volunteers,3);
+m.onboard(s,'V4'); assert.equal(m.metrics(s).volunteers,4);
+assert.throws(()=>m.onboard(s,'V4'),/already/);
+m.register(s,'V4','E1'); assert.throws(()=>m.register(s,'V4','E1'),/already/);
+m.advance(s,'A4'); assert.equal(s.activities[3].status,'Assigned'); assert.equal(s.notifications.length,1);
+m.advance(s,'A4'); assert.equal(s.activities[3].status,'Completed');
+m.advance(s,'A4'); assert.equal(m.metrics(s).certificates,1);assert.equal(s.notifications.length,2);
+assert.throws(()=>m.advance(s,'A4'),/Already/);
+m.register(s,'V2','E1');assert.throws(()=>m.register(s,'V3','E1'),/capacity/);
+assert.throws(()=>m.register(s,'invalid','E1'),/Choose/);
+assert.equal(m.initial().volunteers.length,3);
+console.log('PASS: onboarding, duplicate and capacity validation, assignment, completion, certificate, notifications and reset');
